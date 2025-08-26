@@ -1,0 +1,218 @@
+# docker-compose.yml - Configuration finale pour Amazing Segmentation
+
+services:
+  # =================== Database Service ===================
+  db:
+    image: postgres:14-alpine
+    container_name: amazing-postgres-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-your-super-secret-password}
+      POSTGRES_DB: ${POSTGRES_DB:-amazing_db}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./supabase-schema.sql:/docker-entrypoint-initdb.d/01-init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - segmentation-network
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-amazing_db}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  # =================== Redis Cache ===================
+  redis:
+    image: redis:7-alpine
+    container_name: segmentation-redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - segmentation-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # =================== API Segmentation ===================
+  segmentation-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: segmentation-api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-your-super-secret-password}@db:5432/${POSTGRES_DB:-amazing_db}
+      REDIS_HOST: redis
+      ENV: production
+      MODEL_PATH: /app/models
+      LOG_LEVEL: INFO
+      PYTHONPATH: "/app:${PYTHONPATH}"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./results:/app/results
+      - model-data:/app/models
+      # Monter les scripts pour accÃ¨s interne
+      - ./demo_data_generator.py:/app/demo_data_generator.py
+      - ./grafana_setup.py:/app/grafana_setup.py
+    networks:
+      - segmentation-network
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # =================== Streamlit Demo Dashboard ===================
+  streamlit-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    image: amazing-streamlit:latest
+    container_name: amazing-streamlit-demo
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+      - ./results:/app/results
+    command: >
+      bash -lc "streamlit run results_dashboard.py --server.port=8501 --server.address=0.0.0.0"
+
+  # =================== Monitoring ===================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: segmentation-prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.console.libraries=/etc/prometheus/console_libraries"
+      - "--web.console.templates=/etc/prometheus/consoles"
+      - "--storage.tsdb.retention.time=200h"
+      - "--web.enable-lifecycle"
+    volumes:
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - segmentation-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:10.2.2
+    container_name: segmentation-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+    volumes:
+      - ./infra/monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./infra/monitoring/grafana/dashboards:/var/lib/grafana/dashboards
+      - grafana-data:/var/lib/grafana
+    networks:
+      - segmentation-network
+    depends_on:
+      - prometheus
+      - db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # =================== Airflow Standalone ===================
+  airflow-standalone:
+    image: apache/airflow:2.8.1
+    container_name: airflow-standalone
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor # ← clé de voûte (plus de LocalExecutor)
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW__CORE__DEFAULT_TIMEZONE=Europe/Paris
+      - _AIRFLOW_DB_MIGRATE=true
+      - _AIRFLOW_WWW_USER_CREATE=true
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=admin123
+      - HOST_PROJECT_DIR=/Users/dmarty/Documents/EPSI 2/MSPR2/amazing-segmentation # ← remplace par ton chemin absolu
+      - PYTHONPATH=/app # ← supprime le WARN
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - airflow-logs:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8081:8080"
+    networks:
+      - segmentation-network
+    command: >
+      bash -c "
+        pip install --no-cache-dir apache-airflow-providers-docker==3.10.0 docker==6.1.3 &&
+        airflow db migrate &&
+        (airflow users create --role Admin --username admin --email admin@example.com --firstname Admin --lastname User --password admin123 || true) &&
+        airflow webserver & airflow scheduler
+      "
+
+  # =================== ETL Runner (optionnel) ===================
+  etl-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: amazing-etl:latest # ← ajoute ceci
+    container_name: amazing-etl-runner
+    environment:
+      DATABASE_URL: postgresql://postgres:your-super-secret-password@db:5432/amazing_db
+      PYTHONPATH: "/app:${PYTHONPATH}"
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./etl-pipeline.py:/app/etl-pipeline.py
+      - ./segmentation-model.py:/app/segmentation-model.py
+    networks:
+      - segmentation-network
+    depends_on:
+      - db
+    profiles:
+      - etl
+    command: >
+      bash -c "
+        echo 'ETL Runner ready. Use: docker compose exec etl-runner python etl-pipeline.py' &&
+        tail -f /dev/null
+      "
+
+networks:
+  segmentation-network:
+    name: segmentation-network
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  grafana-data:
+  prometheus-data:
+  airflow-logs:
+  model-data:

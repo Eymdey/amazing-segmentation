@@ -1,0 +1,381 @@
+{
+  "start_time": "2025-08-23T23:57:10.416000",
+  "descriptive_statistics": {
+    "describe": {
+      "0": "count",
+      "1": "null_count",
+      "2": "mean",
+      "3": "std",
+      "4": "min",
+      "5": "25%",
+      "6": "50%",
+      "7": "75%",
+      "8": "max"
+    },
+    "recency_days_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 12.929833533166597,
+      "3": 7.693526533289744,
+      "4": 0.0,
+      "5": 7.0,
+      "6": 13.0,
+      "7": 18.0,
+      "8": 30.0
+    },
+    "purchase_frequency_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 2.306962599352557,
+      "3": 3.27032729305673,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.5,
+      "7": 2.5,
+      "8": 430.0
+    },
+    "total_spent_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 667.2653656895566,
+      "3": 1582.1130352930318,
+      "4": 0.31,
+      "5": 124.29,
+      "6": 280.52,
+      "7": 682.99,
+      "8": 201930.91333333353
+    },
+    "avg_order_value_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 262.0508584508185,
+      "3": 274.09653268474307,
+      "4": 0.31,
+      "5": 88.81,
+      "6": 174.25,
+      "7": 317.9,
+      "8": 2574.07
+    },
+    "conversion_rate_global_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 0.06934913233339138,
+      "3": 0.056825718789790834,
+      "4": 0.00014584097649326434,
+      "5": 0.027777777006172864,
+      "6": 0.05339104913284605,
+      "7": 0.09090908264462885,
+      "8": 0.9999999375000038
+    },
+    "cart_to_purchase_rate_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 86046.11271417425,
+      "3": 417254.5674041844,
+      "4": 0.0026525198903812734,
+      "5": 0.33333322222225925,
+      "6": 0.5138887158565498,
+      "7": 0.9999990000010001,
+      "8": 44000000.0
+    },
+    "cart_abandonment_rate_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0
+    },
+    "view_ratio_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 0.7983696703045706,
+      "3": 0.1453559734021687,
+      "4": 0.0,
+      "5": 0.7142856802721105,
+      "6": 0.8333333055555564,
+      "7": 0.9122474562801712,
+      "8": 0.9996300154973071
+    },
+    "cart_ratio_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 0.1322811586576061,
+      "3": 0.10844919313377573,
+      "4": 0.0,
+      "5": 0.05263157617728546,
+      "6": 0.10344827229488716,
+      "7": 0.18749998828125072,
+      "8": 0.9927797798094593
+    },
+    "unique_products_purchased_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 1.669803843528238,
+      "3": 1.4579161450791882,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 2.0,
+      "8": 163.2
+    },
+    "unique_categories_purchased_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 1.2340549369449507,
+      "3": 0.5290968301734333,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 11.0
+    },
+    "avg_purchase_price_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 262.0508584508185,
+      "3": 274.09653268474307,
+      "4": 0.31,
+      "5": 88.81,
+      "6": 174.25,
+      "7": 317.9,
+      "8": 2574.07
+    },
+    "price_sensitivity_gap_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 21.63936238669348,
+      "3": 149.28593082597453,
+      "4": -2391.9591176470585,
+      "5": -18.218000000000018,
+      "6": 12.84078451178444,
+      "7": 69.89810344827586,
+      "8": 2053.3228571428576
+    },
+    "weekend_activity_ratio_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 0.28543392002745105,
+      "3": 0.2966517617830968,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.2077922077922078,
+      "7": 0.45454545454545453,
+      "8": 1.0
+    },
+    "special_event_purchases_mean": {
+      "0": 1634577.0,
+      "1": 0.0,
+      "2": 0.027085242411776435,
+      "3": 0.22705577011899647,
+      "4": 0.0,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 39.0
+    }
+  },
+  "pca": {
+    "n_components": 8,
+    "total_variance_explained": "95.52%"
+  },
+  "clustering_evaluation": {
+    "scores_table": [
+      {
+        "n_clusters": 4,
+        "silhouette": 0.36522413385210567,
+        "inertia": 829541.3580044725
+      },
+      {
+        "n_clusters": 5,
+        "silhouette": 0.38052910038846305,
+        "inertia": 718756.2429134048
+      },
+      {
+        "n_clusters": 6,
+        "silhouette": 0.3796476157949862,
+        "inertia": 678401.1981297921
+      },
+      {
+        "n_clusters": 7,
+        "silhouette": 0.31697925478469163,
+        "inertia": 634476.0824897529
+      },
+      {
+        "n_clusters": 8,
+        "silhouette": 0.32674307276342907,
+        "inertia": 592429.8687249084
+      }
+    ],
+    "best_n_clusters": 5,
+    "best_silhouette_score": 0.38052910038846305
+  },
+  "optimal_n_clusters": 5,
+  "segment_profiles": {
+    "0": {
+      "cart_ratio_mean": 0.16153431434276694,
+      "cart_to_purchase_rate_mean": 83357.85550653584,
+      "conversion_rate_global_mean": 0.09421894849801425,
+      "purchase_frequency_mean": 2.3701104369344206,
+      "recency_days_mean": 13.440635732613794,
+      "total_spent_mean": 720.0529354276533,
+      "user_count": 203305,
+      "percentage_of_total": "12.44%",
+      "name": "\ud83d\ude80 Clients Fid\u00e8les en Devenir"
+    },
+    "1": {
+      "cart_ratio_mean": 0.1383131385132768,
+      "cart_to_purchase_rate_mean": 86708.12190031607,
+      "conversion_rate_global_mean": 0.08672259284173862,
+      "purchase_frequency_mean": 4.254868547212666,
+      "recency_days_mean": 10.901007585789381,
+      "total_spent_mean": 1179.5088156809702,
+      "user_count": 382118,
+      "percentage_of_total": "23.38%",
+      "name": "\ud83d\udc8e Champions (Tr\u00e8s Haute Valeur)"
+    },
+    "2": {
+      "cart_ratio_mean": 0.09859385304676742,
+      "cart_to_purchase_rate_mean": 75855.45779057451,
+      "conversion_rate_global_mean": 0.03772075432411255,
+      "purchase_frequency_mean": 1.0000626826902315,
+      "recency_days_mean": 14.042618736852862,
+      "total_spent_mean": 238.16431802936486,
+      "user_count": 517155,
+      "percentage_of_total": "31.64%",
+      "name": "\ud83d\uded2 Acheteurs Occasionnels du Weekend"
+    },
+    "3": {
+      "cart_ratio_mean": 0.13848688603466622,
+      "cart_to_purchase_rate_mean": 73779.01296915676,
+      "conversion_rate_global_mean": 0.054297356046073136,
+      "purchase_frequency_mean": 1.0000599129178762,
+      "recency_days_mean": 14.028457007922833,
+      "total_spent_mean": 248.56049365639421,
+      "user_count": 255927,
+      "percentage_of_total": "15.66%",
+      "name": "\ud83d\uded2 Acheteurs Occasionnels de la Semaine"
+    },
+    "4": {
+      "cart_ratio_mean": 0.1597417647592157,
+      "cart_to_purchase_rate_mean": 117571.2246011679,
+      "conversion_rate_global_mean": 0.10018912994776666,
+      "purchase_frequency_mean": 3.224017983921379,
+      "recency_days_mean": 12.258821732494905,
+      "total_spent_mean": 1111.3531927713132,
+      "user_count": 276072,
+      "percentage_of_total": "16.89%",
+      "name": "\ud83c\udf1f Clients Experts (Haute Valeur)"
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "unique_categories_purchased_mean",
+      "importance": 0.48278528451919556
+    },
+    {
+      "feature": "unique_products_purchased_mean",
+      "importance": 0.18744364380836487
+    },
+    {
+      "feature": "purchase_frequency_mean",
+      "importance": 0.1597612053155899
+    },
+    {
+      "feature": "weekend_activity_ratio_mean",
+      "importance": 0.13910405337810516
+    },
+    {
+      "feature": "conversion_rate_global_mean",
+      "importance": 0.008640541695058346
+    },
+    {
+      "feature": "total_spent_mean",
+      "importance": 0.008527551777660847
+    },
+    {
+      "feature": "avg_order_value_mean",
+      "importance": 0.007252546492964029
+    },
+    {
+      "feature": "avg_purchase_price_mean",
+      "importance": 0.001749746734276414
+    },
+    {
+      "feature": "view_ratio_mean",
+      "importance": 0.0016027066158130765
+    },
+    {
+      "feature": "cart_to_purchase_rate_mean",
+      "importance": 0.001284618629142642
+    },
+    {
+      "feature": "recency_days_mean",
+      "importance": 0.0006879602442495525
+    },
+    {
+      "feature": "special_event_purchases_mean",
+      "importance": 0.0006265735137276351
+    },
+    {
+      "feature": "cart_ratio_mean",
+      "importance": 0.00029110562172718346
+    },
+    {
+      "feature": "price_sensitivity_gap_mean",
+      "importance": 0.00024249442503787577
+    },
+    {
+      "feature": "cart_abandonment_rate_mean",
+      "importance": 0.0
+    }
+  ],
+  "classifier_performance": {
+    "\ud83d\udc8e Champions": {
+      "precision": 0.9985494419039189,
+      "recall": 0.9988686948181303,
+      "f1-score": 0.9987090428474826,
+      "support": 40661.0
+    },
+    "\ud83d\udc8e Champions (Groupe 2)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 76424.0
+    },
+    "\ud83c\udfaf Acheteurs D\u00e9cid\u00e9s": {
+      "precision": 0.9994477386350424,
+      "recall": 0.9973315543695798,
+      "f1-score": 0.998388525137556,
+      "support": 103431.0
+    },
+    "\ud83c\udfaf Acheteurs D\u00e9cid\u00e9s (Groupe 2)": {
+      "precision": 0.9947520845886217,
+      "recall": 0.9998827781576634,
+      "f1-score": 0.9973108326675371,
+      "support": 51185.0
+    },
+    "\ud83d\udc8e Champions (Groupe 3)": {
+      "precision": 0.9998730895443915,
+      "recall": 0.9988227836638595,
+      "f1-score": 0.9993476606385677,
+      "support": 55215.0
+    },
+    "accuracy": 0.9987978563300665,
+    "macro avg": {
+      "precision": 0.9985244709343949,
+      "recall": 0.9989811622018466,
+      "f1-score": 0.9987512122582288,
+      "support": 326916.0
+    },
+    "weighted avg": {
+      "precision": 0.9988017594760689,
+      "recall": 0.9987978563300665,
+      "f1-score": 0.9987983701836877,
+      "support": 326916.0
+    }
+  }
+}

@@ -1,0 +1,34 @@
+# .dockerignore
+
+# Ignorer les données
+data/
+
+# Ignorer les notebooks et les modèles non nécessaires dans l'image de base
+notebooks/
+# models/ # On les monte via volume, pas besoin de les copier
+
+# Ignorer les environnements virtuels Python
+.venv/
+venv/
+
+# Fichiers de cache Python
+__pycache__/
+*.pyc
+
+# Caches d'outils
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Fichiers Git
+.git/
+.gitignore
+
+# Fichiers de config locaux
+.env
+
+# Documentation et rapports générés
+docs/site/
+htmlcov/
+*.pdf
+*.tar.gz

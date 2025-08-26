@@ -1,0 +1,44 @@
+================================================================================
+      Rapport de Modélisation - Segmentation Client Amazing
+================================================================================
+
+Date d'exécution: 2025-08-23T23:57:10.416000
+Version du modèle: v1.6.0
+
+--- Profil des Segments (Nommage Dynamique) ---
+
+Segment: 🚀 Clients Fidèles en Devenir (ID: 0)
+  - Nombre d'utilisateurs: 203305 (12.44%)
+  - Dépense moyenne: 720.05 €
+  - Récence moyenne: 13.4 jours
+  - Fréquence d'achat moyenne: 2.37
+
+Segment: 💎 Champions (Très Haute Valeur) (ID: 1)
+  - Nombre d'utilisateurs: 382118 (23.38%)
+  - Dépense moyenne: 1179.51 €
+  - Récence moyenne: 10.9 jours
+  - Fréquence d'achat moyenne: 4.25
+
+Segment: 🛒 Acheteurs Occasionnels du Weekend (ID: 2)
+  - Nombre d'utilisateurs: 517155 (31.64%)
+  - Dépense moyenne: 238.16 €
+  - Récence moyenne: 14.0 jours
+  - Fréquence d'achat moyenne: 1.00
+
+Segment: 🛒 Acheteurs Occasionnels de la Semaine (ID: 3)
+  - Nombre d'utilisateurs: 255927 (15.66%)
+  - Dépense moyenne: 248.56 €
+  - Récence moyenne: 14.0 jours
+  - Fréquence d'achat moyenne: 1.00
+
+Segment: 🌟 Clients Experts (Haute Valeur) (ID: 4)
+  - Nombre d'utilisateurs: 276072 (16.89%)
+  - Dépense moyenne: 1111.35 €
+  - Récence moyenne: 12.3 jours
+  - Fréquence d'achat moyenne: 3.22
+
+
+--- Performance du Classifieur d'Assignation ---
+
+Accuracy Globale: 0.999
+

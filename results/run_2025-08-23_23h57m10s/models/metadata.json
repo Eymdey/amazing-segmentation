@@ -1,0 +1,29 @@
+{
+  "version": "v1.6.0",
+  "created_at": "2025-08-23T23:57:10.416000",
+  "n_clusters": 5,
+  "feature_names": [
+    "recency_days_mean",
+    "purchase_frequency_mean",
+    "total_spent_mean",
+    "avg_order_value_mean",
+    "conversion_rate_global_mean",
+    "cart_to_purchase_rate_mean",
+    "cart_abandonment_rate_mean",
+    "view_ratio_mean",
+    "cart_ratio_mean",
+    "unique_products_purchased_mean",
+    "unique_categories_purchased_mean",
+    "avg_purchase_price_mean",
+    "price_sensitivity_gap_mean",
+    "weekend_activity_ratio_mean",
+    "special_event_purchases_mean"
+  ],
+  "segment_names": {
+    "0": "\ud83d\ude80 Clients Fid\u00e8les en Devenir",
+    "1": "\ud83d\udc8e Champions (Tr\u00e8s Haute Valeur)",
+    "2": "\ud83d\uded2 Acheteurs Occasionnels du Weekend",
+    "3": "\ud83d\uded2 Acheteurs Occasionnels de la Semaine",
+    "4": "\ud83c\udf1f Clients Experts (Haute Valeur)"
+  }
+}

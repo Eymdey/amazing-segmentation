@@ -1,0 +1,16 @@
+# Utilise la même image Python que l'API pour la cohérence
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Dépendances nécessaires au dashboard
+# (ajout de joblib qui est importé dans results_dashboard.py)
+RUN pip install --no-cache-dir streamlit pandas plotly requests psycopg2-binary joblib
+
+# Copier le bon script de dashboard
+COPY results_dashboard.py .
+
+EXPOSE 8501
+
+# Lancer le bon fichier
+CMD ["streamlit", "run", "results_dashboard.py", "--server.port=8501", "--server.address=0.0.0.0"]
